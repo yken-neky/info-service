@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option go_package = "./gen/proto";
+
+package info_grpc;
+
+service InfoService {
+  rpc GetAppInfo(GetAppInfoRequest) returns (AppInfoResponse);
+}
+
+message GlobalMessage {
+  string title = 1;
+  string message = 2;
+  string priority = 3;                           // Ex. "low", "medium", "high"
+  optional string expiry_date = 4;                // Format YYYY-MM-DD
+}
+
+message AppInfoResponse {
+  string latest_version_code = 1;
+  string latest_version_name = 2;
+  optional string update_message = 3;          // Nullable
+  bool is_update_mandatory = 4;
+  optional GlobalMessage global_message = 5;    // Nullable
+  string expiration_date = 6;                   // Format YYYY-MM-DD
+}
+
+message GetAppInfoRequest {
+  string current_version_code = 1;                // App Actual Version (for custom logic)
+  string platform = 2;                             // "android" o "web"
+}
