@@ -1,0 +1,7 @@
+/vendor
+/config
+/.idea
+/.vscode
+/deploy
+
+info-service
