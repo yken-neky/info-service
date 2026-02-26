@@ -6,7 +6,7 @@ GEN_DIR = internal/gen
 gen-all: gen-sqlc gen-proto
 
 gen-sqlc:
-	cd $(GEN_DIR) && sqlc generate -f sqlc.yaml
+	cd $(GEN_DIR) && sqlc generate
 
 gen-proto:
 	protoc --proto_path=$(GEN_DIR) \
